@@ -1,0 +1,52 @@
+flowchart TB
+  %% Developer & Data Layer
+  subgraph DevOps["Developer & DevOps"]
+    CodeCommit["CodeCommit"]
+    CLI["AWS CLI"]
+    CDK["AWS CDK"]
+  end
+
+  subgraph Data["Data Storage"]
+    S3["Amazon S3"]
+    Redshift["Amazon Redshift"]
+    DynamoDB["Amazon DynamoDB"]
+    Aurora["Amazon Aurora"]
+  end
+
+  subgraph ETL["Data Processing & ETL"]
+    Glue["AWS Glue"]
+    EMR["Amazon EMR"]
+    Kinesis["Amazon Kinesis"]
+  end
+
+  %% ML
+  subgraph ML["ML Training & Experimentation"]
+    SMStudio["SageMaker Studio"]
+    SMTrain["SageMaker Training"]
+    SMExp["SageMaker Experiments"]
+    AutoPilot["SageMaker Autopilot"]
+  end
+
+  %% GenAI
+  subgraph GenAI["LLM & Generative AI"]
+    Bedrock["Amazon Bedrock"]
+    Claude["Anthropic Claude"]
+    Titan["Amazon Titan"]
+    HF["HuggingFace on SageMaker"]
+  end
+
+  %% Deployment
+  subgraph Deploy["Deployment & Inference"]
+    Endpoint["SageMaker Real-Time Endpoint"]
+    Batch["Batch Transform"]
+    Serverless["Serverless Inference"]
+  end
+
+  %% Flow
+  CodeCommit --> Glue
+  S3 --> Glue --> EMR
+  Glue --> SMTrain
+  SMTrain --> SMExp
+  SMTrain --> Bedrock
+  Bedrock --> Endpoint
+  Endpoint --> Serverless
